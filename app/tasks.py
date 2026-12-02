@@ -2,7 +2,9 @@ VALID_PRIORITIES = ("low", "medium", "high")
 tasks = []
 
 def add_task(title, priority="medium"):
-    if not isinstance(title, str) or not title.strip():
+    if not isinstance(title, str):
+        raise TypeError("title must be a str")
+    if not title.strip():
         raise ValueError("title must not be empty")
     if priority not in VALID_PRIORITIES:
         raise ValueError(f"priority must be one of {VALID_PRIORITIES}")
@@ -17,8 +19,9 @@ def complete_task(index):
     tasks[index]["done"] = True
 
 def list_tasks(sort_by_priority=False):
-    """Return a copy of the tasks; changing it does not change stored tasks."""
+    """Return copies of the tasks; changing them does not change stored tasks."""
+    result = [dict(t) for t in tasks]
     if sort_by_priority:
         order = {p: i for i, p in enumerate(reversed(VALID_PRIORITIES))}
-        return sorted(tasks, key=lambda t: order[t["priority"]])
-    return list(tasks)
+        result.sort(key=lambda t: order[t["priority"]])
+    return result

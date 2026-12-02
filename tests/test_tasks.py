@@ -28,9 +28,10 @@ def test_rejects_empty_title():
     with pytest.raises(ValueError):
         tasks.add_task("  ")
 
-def test_rejects_non_string_title():
-    with pytest.raises(ValueError):
-        tasks.add_task(None)
+@pytest.mark.parametrize("title", [None, 123])
+def test_rejects_non_string_title(title):
+    with pytest.raises(TypeError):
+        tasks.add_task(title)
 
 def test_rejects_bad_priority():
     with pytest.raises(ValueError):
@@ -61,8 +62,11 @@ def test_sort_by_priority_full_order_and_stable():
 @pytest.mark.parametrize("sort", [False, True])
 def test_list_tasks_returns_copy(sort):
     tasks.add_task("a")
-    tasks.list_tasks(sort_by_priority=sort).clear()
-    assert len(tasks.list_tasks()) == 1
+    result = tasks.list_tasks(sort_by_priority=sort)
+    result[0]["done"] = True
+    result[0]["title"] = "changed"
+    result.clear()
+    assert tasks.list_tasks() == [{"title": "a", "done": False, "priority": "medium"}]
 
 def test_fmt_shows_priority():
     assert fmt({"title": "a", "done": True, "priority": "high"}) == "[x] (high) a"
