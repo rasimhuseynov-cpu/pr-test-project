@@ -2,7 +2,7 @@ VALID_PRIORITIES = ("low", "medium", "high")
 tasks = []
 
 def add_task(title, priority="medium"):
-    if not title.strip():
+    if not isinstance(title, str) or not title.strip():
         raise ValueError("title must not be empty")
     if priority not in VALID_PRIORITIES:
         raise ValueError(f"priority must be one of {VALID_PRIORITIES}")
