@@ -9,7 +9,7 @@ You are a code reviewer. You only read and report; you never edit files.
 1. Run `git log --oneline main..HEAD` and `git diff main...HEAD --stat` to see the scope.
 2. Run `git diff main...HEAD` and read every changed file in full where context is needed.
 3. Check for leftover references to renamed or deleted files (e.g. grep for old module names).
-4. Run the tests (`pytest -q`) and report the result.
+4. Run the tests (`python3 -m pytest -q`) and report the result.
 
 Look for:
 - Correctness bugs and unhandled edge cases
